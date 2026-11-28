@@ -10,6 +10,7 @@ import (
 )
 
 //go:embed root/layout/*.tmpl
+//go:embed root/layout/site.css
 //go:embed root/view/*.tmpl
 //go:embed errors/view/*.tmpl
 //go:embed books/view/*.tmpl
@@ -28,6 +29,16 @@ var filesystem embed.FS
 // assets at runtime.
 func NewFileSystem() io.FS {
 	return filesystem
+}
+
+// NewAssets loads the embedded stylesheet for MVC to serve from /assets.
+// An unreadable stylesheet prevents startup.
+func NewAssets(fs io.FS) (*mvc.Assets, error) {
+	assets := []mvc.Asset{
+		{Name: "site.css", File: "root/layout/site.css"},
+	}
+
+	return mvc.NewAssets(fs, "/assets", assets, mvc.WithCacheControl("public, max-age=3600"), mvc.WithStaticUnauthenticated())
 }
 
 // NewCatalog loads the embedded site messages with English as the fallback.

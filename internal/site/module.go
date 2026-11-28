@@ -23,6 +23,7 @@ var Module = signal.Module(
 	security.Module,
 	sitemap.Module,
 	signal.Constructor(NewFileSystem),
+	signal.Constructor(NewAssets),
 	signal.Constructor(NewCatalog),
 	signal.Constructor(NewLayout),
 )

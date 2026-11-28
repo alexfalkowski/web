@@ -96,6 +96,7 @@ rendering. Templates escape localized text as HTML.
 The site package embeds:
 
 - templates for layout, pages, and not-found errors
+- the first-party stylesheet at `internal/site/root/layout/site.css`
 - English, German, and Spanish message catalogs
 - the books YAML file used to render the books page
 - the favicon PNG
@@ -117,6 +118,7 @@ See:
 - `GET /robots.txt` serves the robots file as a static asset
 - `GET /sitemap.xml` serves the sitemap file as a static asset
 - `GET /favicon.ico` serves the browser favicon
+- `GET /assets/site.css` serves the embedded stylesheet
 - missing routes render a `404` not-found page
 
 > [!NOTE]
@@ -152,16 +154,24 @@ connectivity can therefore affect overall health. `/web/livez` and
 
 Site responses include browser security headers such as `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, and `Strict-Transport-Security`.
 
-The CSP intentionally permits jsDelivr for HTMX and daisyUI CSS, plus Cloudflare Insights script and beacon origins (`static.cloudflareinsights.com` and `cloudflareinsights.com`) for production browser analytics. Its `style-src` also contains the explicit security exception `'unsafe-inline'`, used by the layout's embedded stylesheet.
+The CSP permits the site's own stylesheet, jsDelivr for HTMX and daisyUI CSS,
+and Cloudflare Insights script and beacon origins (`static.cloudflareinsights.com`
+and `cloudflareinsights.com`) for production browser analytics.
 
 The static routes `/robots.txt`, `/sitemap.xml`, and `/favicon.ico` return
 `Cache-Control: public, max-age=3600`. Clients can reuse the response for one
 hour. The MVC handler serves the full asset on each successful GET request.
 
+MVC applies the same cache policy to `/assets/site.css`. Full pages link to the
+stylesheet with its SHA-256 fingerprint in the `v` query parameter. A mismatch
+returns `404` with `Cache-Control: no-store`. During a rolling deployment, every
+replica that can receive a stylesheet request needs to serve the fingerprint
+linked by the page.
+
 > [!NOTE]
 > The acceptance suite verifies security headers across page, static-asset, and
-> not-found responses. It verifies the cache policy separately for the three
-> static routes.
+> not-found responses. It also checks the static cache policy and follows the
+> fingerprinted stylesheet link advertised by the page.
 
 ## 🧰 Development
 
