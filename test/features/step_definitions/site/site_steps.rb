@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'digest'
+
 When('I visit {string} with layout {string}') do |section, layout|
   @layout = layout
   headers = { user_agent: 'Web-client/1.0 HTTP/1.0', accept: 'text/html' }
@@ -90,6 +92,32 @@ Then('I should see the favicon') do
   expect_security_headers(@response)
   expect_static_cache(@response)
   expect(@response.body.bytes.first(8)).to eq([137, 80, 78, 71, 13, 10, 26, 10])
+end
+
+Then('I can fetch the stylesheet using its fingerprinted link') do
+  expect(@response.code).to eq(200)
+  html = Nokogiri::HTML.parse(@response.body)
+  link = html.at_css('head link[rel="stylesheet"][href^="/assets/site.css?v="]')
+  expect(link).not_to be_nil
+
+  fingerprint = link['href'].delete_prefix('/assets/site.css?v=')
+  opts = Web.http_options(headers: { user_agent: 'Web-client/1.0 HTTP/1.0' })
+  response = Web::V1.http.get_stylesheet(fingerprint, opts)
+
+  expect(response.code).to eq(200)
+  expect(response.headers[:content_type]).to eq('text/css; charset=utf-8')
+  expect_security_headers(response)
+  expect_static_cache(response)
+  expect(response.body).to include('.site-header', '.book-grid')
+  expect(Digest::SHA256.hexdigest(response.body)).to eq(fingerprint)
+end
+
+Then('the stylesheet rejects a mismatched fingerprint') do
+  opts = Web.http_options(headers: { user_agent: 'Web-client/1.0 HTTP/1.0' })
+  response = Web::V1.http.get_stylesheet('0' * 64, opts)
+
+  expect(response.code).to eq(404)
+  expect(response.headers[:cache_control]).to eq('no-store')
 end
 
 Then('I should see the page is missing with layout {string}') do |layout|

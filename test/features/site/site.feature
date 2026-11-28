@@ -67,6 +67,11 @@ Feature: Web
     When I visit the favicon
     Then I should see the favicon
 
+  Scenario: Fetch the stylesheet linked from the page
+    When I visit "root" with layout "full"
+    Then I can fetch the stylesheet using its fingerprinted link
+    And the stylesheet rejects a mismatched fingerprint
+
   Scenario Outline: Missing section
     When I visit a missing section with layout "<layout>"
     Then I should see the page is missing with layout "<layout>"

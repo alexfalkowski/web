@@ -25,7 +25,9 @@ embedded assets.
 The full layout loads pinned HTMX and individual daisyUI stylesheets from
 jsDelivr with integrity hashes. Keep the stylesheets separate to avoid source
 map requests outside the `connect-src` allowlist. The CSP permits jsDelivr for
-these resources, Cloudflare Insights for production analytics, and inline
-styles for the layout's embedded CSS. Review the layout and CSP together when
-changing these assets. [Full layout](../../../internal/site/root/layout/full.tmpl) ·
+these resources, Cloudflare Insights for production analytics, and same-origin
+stylesheets. The full layout links `site.css` using MVC's `assetURL`. During
+rolling deployments, every active release needs to serve the fingerprint used
+by the page. Review the layout and CSP together when changing these assets.
+[Full layout](../../../internal/site/root/layout/full.tmpl) ·
 [Security headers](../../../internal/site/security/headers.go)

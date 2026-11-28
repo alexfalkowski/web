@@ -71,6 +71,15 @@ module Web
         get('/favicon.ico', opts)
       end
 
+      # GET the site stylesheet using its SHA-256 fingerprint as the version.
+      #
+      # @param fingerprint [String] hex digest of the stylesheet bytes
+      # @param opts [Hash] request options forwarded to {Nonnative::HTTPClient#get}
+      # @return [Object] the response returned by the underlying HTTP client
+      def get_stylesheet(fingerprint, opts = {})
+        get("/assets/site.css?v=#{fingerprint}", opts)
+      end
+
       # PUT the books page, typically used to request a partial/fragment render.
       #
       # @param opts [Hash] request options forwarded to {Nonnative::HTTPClient#put}

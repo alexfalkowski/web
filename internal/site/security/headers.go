@@ -4,7 +4,7 @@ import "github.com/alexfalkowski/go-service/v3/net/http"
 
 const contentSecurityPolicy = "default-src 'self'; " +
 	"script-src 'self' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; " +
-	"style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; " +
+	"style-src 'self' https://cdn.jsdelivr.net; " +
 	"img-src 'self'; " +
 	"connect-src 'self' https://cloudflareinsights.com; " +
 	"font-src 'self'; " +
