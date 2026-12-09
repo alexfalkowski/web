@@ -4,6 +4,7 @@ import (
 	"github.com/alexfalkowski/go-service/v3/net/http/mvc"
 	"github.com/alexfalkowski/web/v2/internal/site/meta"
 	"github.com/alexfalkowski/web/v2/internal/site/root/controller"
+	"github.com/alexfalkowski/web/v2/internal/site/root/model"
 	"github.com/alexfalkowski/web/v2/internal/site/root/view"
 )
 
@@ -11,6 +12,6 @@ import (
 func Register(server *mvc.Server, info *meta.Info) {
 	view, partialView := view.NewRoot(server)
 
-	server.Get("/{$}", controller.NewRoot(info, view), mvc.WithRouteUnauthenticated())
-	server.Put("/{$}", controller.NewRoot(info, partialView), mvc.WithRouteUnauthenticated())
+	server.Get("/{$}", mvc.Action[model.Root]{Handle: controller.NewRoot(info, view)}, mvc.WithRouteUnauthenticated())
+	server.Put("/{$}", mvc.Action[model.Root]{Handle: controller.NewRoot(info, partialView)}, mvc.WithRouteUnauthenticated())
 }

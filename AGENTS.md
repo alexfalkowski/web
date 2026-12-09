@@ -65,12 +65,9 @@ Common pattern:
 - Constructors use `signal.Constructor(...)`.
 - Route registration usually uses `signal.Register(Register)`.
 
-Routing uses `go-service/v3/net/http/mvc`.
-
-Common route pattern:
-
-- `mvc.Get("/path", controller.NewX(..., fullView))`
-- `mvc.Put("/path", controller.NewX(..., partialView))`
+Page routes use `go-service/v3/net/http/mvc`. Register a typed `mvc.Action`
+with the controller in its `Handle` field. Use the full view for GET and the
+partial view for PUT. See the [home page routes](internal/site/root/route/route.go).
 
 Embedded assets live in `internal/site/site.go` and include:
 
