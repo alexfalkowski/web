@@ -8,15 +8,18 @@ import (
 )
 
 // NewRoot returns an MVC controller that renders the root model with shared site
-// metadata.
-func NewRoot(info *meta.Info, view *mvc.View) mvc.Controller[model.Root] {
-	return func(_ context.Context) (*mvc.View, *model.Root, error) {
+// metadata. PUT requests use the partial view and other requests use the full view.
+func NewRoot(info *meta.Info, view, partialView *mvc.View) mvc.Controller[model.Root] {
+	return func(ctx context.Context) (*mvc.View, *model.Root, error) {
 		root := &model.Root{
 			Info: info,
 			Page: meta.Page{
 				Title:       "root.title",
 				Description: "root.description",
 			},
+		}
+		if mvc.IsPut(ctx) {
+			return partialView, root, nil
 		}
 
 		return view, root, nil

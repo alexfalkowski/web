@@ -11,7 +11,8 @@ import (
 // Register installs the GET and PUT root routes on the global MVC router.
 func Register(server *mvc.Server, info *meta.Info) {
 	view, partialView := view.NewRoot(server)
+	action := mvc.Action[model.Root]{Handle: controller.NewRoot(info, view, partialView)}
 
-	server.Get("/{$}", mvc.Action[model.Root]{Handle: controller.NewRoot(info, view)}, mvc.WithRouteUnauthenticated())
-	server.Put("/{$}", mvc.Action[model.Root]{Handle: controller.NewRoot(info, partialView)}, mvc.WithRouteUnauthenticated())
+	server.Get("/{$}", action, mvc.WithRouteUnauthenticated())
+	server.Put("/{$}", action, mvc.WithRouteUnauthenticated())
 }

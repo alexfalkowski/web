@@ -38,7 +38,7 @@ func NewAssets(fs io.FS) (*mvc.Assets, error) {
 		{Name: "site.css", File: "root/layout/site.css"},
 	}
 
-	return mvc.NewAssets(fs, "/assets", assets, mvc.WithCacheControl("public, max-age=3600"), mvc.WithStaticUnauthenticated())
+	return mvc.NewAssets(fs, "/assets", assets, mvc.WithStaticCacheControl("public, max-age=3600"), mvc.WithStaticUnauthenticated())
 }
 
 // NewCatalog loads the embedded site messages with English as the fallback.
