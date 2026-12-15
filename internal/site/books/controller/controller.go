@@ -8,10 +8,13 @@ import (
 )
 
 // NewBooks returns an MVC controller that loads the books model from the
-// repository and renders it with the provided view.
-func NewBooks(repo repository.Repository, view *mvc.View) mvc.Controller[model.Books] {
-	return func(_ context.Context) (*mvc.View, *model.Books, error) {
+// repository. PUT requests use the partial view and other requests use the full view.
+func NewBooks(repo repository.Repository, view, partialView *mvc.View) mvc.Controller[model.Books] {
+	return func(ctx context.Context) (*mvc.View, *model.Books, error) {
 		model := repo.GetBooks()
+		if mvc.IsPut(ctx) {
+			return partialView, model, nil
+		}
 
 		return view, model, nil
 	}

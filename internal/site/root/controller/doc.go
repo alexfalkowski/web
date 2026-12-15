@@ -8,7 +8,7 @@
 // # Public API
 //
 // NewRoot constructs an MVC controller that populates the root model with the
-// provided meta information and returns it with the provided view.
+// provided meta information and selects the view based on the request method.
 //
 // This package is typically wired via dependency injection by the root route
 // registration rather than being used directly by consumers.

@@ -11,7 +11,8 @@ import (
 // Register installs the GET and PUT /books routes on the global MVC router.
 func Register(server *mvc.Server, repo repository.Repository) {
 	view, partialView := view.NewBooks(server)
+	action := mvc.Action[model.Books]{Handle: controller.NewBooks(repo, view, partialView)}
 
-	server.Get("/books", mvc.Action[model.Books]{Handle: controller.NewBooks(repo, view)}, mvc.WithRouteUnauthenticated())
-	server.Put("/books", mvc.Action[model.Books]{Handle: controller.NewBooks(repo, partialView)}, mvc.WithRouteUnauthenticated())
+	server.Get("/books", action, mvc.WithRouteUnauthenticated())
+	server.Put("/books", action, mvc.WithRouteUnauthenticated())
 }

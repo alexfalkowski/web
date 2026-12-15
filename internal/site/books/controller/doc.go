@@ -8,7 +8,7 @@
 // # Public API
 //
 // NewBooks constructs an MVC controller that loads the books model from the
-// provided repository and returns it with the provided view.
+// provided repository and selects the view based on the request method.
 //
 // This package is typically wired via dependency injection by the books route
 // registration rather than being used directly by consumers.

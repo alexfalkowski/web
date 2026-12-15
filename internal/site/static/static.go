@@ -13,6 +13,6 @@ func File(server *mvc.Server, pattern, name string) bool {
 	return server.StaticFile(
 		pattern,
 		name,
-		mvc.WithCacheControl(cacheControl),
+		mvc.WithStaticCacheControl(cacheControl),
 	)
 }
