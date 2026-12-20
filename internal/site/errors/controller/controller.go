@@ -9,7 +9,7 @@ import (
 
 // NewNotFound returns an MVC not-found controller that renders the full page for
 // normal requests and the partial fragment for PUT requests.
-func NewNotFound(info *site.Info, view, partialView *mvc.View) mvc.NotFoundController[model.NotFound] {
+func NewNotFound(info *site.Info, view, partialView *mvc.View) mvc.ErrorController[model.NotFound] {
 	return func(ctx context.Context) (*mvc.View, *model.NotFound) {
 		notFound := &model.NotFound{
 			Info: info,
