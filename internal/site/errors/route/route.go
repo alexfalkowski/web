@@ -1,6 +1,7 @@
 package route
 
 import (
+	"github.com/alexfalkowski/go-service/v3/net/http"
 	"github.com/alexfalkowski/go-service/v3/net/http/mvc"
 	"github.com/alexfalkowski/web/v2/internal/site/errors/controller"
 	"github.com/alexfalkowski/web/v2/internal/site/errors/view"
@@ -11,5 +12,5 @@ import (
 func Register(server *mvc.Server, info *meta.Info) {
 	view, partialView := view.NewNotFound(server)
 
-	server.NotFound(controller.NewNotFound(info, view, partialView))
+	server.Error(http.StatusNotFound, controller.NewNotFound(info, view, partialView))
 }
