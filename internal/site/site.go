@@ -5,8 +5,8 @@ import (
 
 	"github.com/alexfalkowski/go-service/v3/i18n"
 	"github.com/alexfalkowski/go-service/v3/io"
-	"github.com/alexfalkowski/go-service/v3/net/http"
 	"github.com/alexfalkowski/go-service/v3/net/http/mvc"
+	"github.com/alexfalkowski/go-service/v3/token"
 	"golang.org/x/text/language"
 )
 
@@ -39,7 +39,7 @@ func NewAssets(fs io.FS) (*mvc.Assets, error) {
 		{Name: "site.css", File: "root/layout/site.css"},
 	}
 
-	return mvc.NewAssets(fs, "/assets", assets, mvc.WithStaticCacheControl("public, max-age=3600"), mvc.WithStaticAuth(http.AuthNone))
+	return mvc.NewAssets(fs, "/assets", assets, mvc.WithStaticCacheControl("public, max-age=3600"), mvc.WithStaticAuth(token.None))
 }
 
 // NewCatalog loads the embedded site messages with English as the fallback.
