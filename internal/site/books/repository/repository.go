@@ -4,10 +4,10 @@ import (
 	"cmp"
 	"slices"
 
-	"github.com/alexfalkowski/go-service/v3/encoding"
-	"github.com/alexfalkowski/go-service/v3/io"
-	"github.com/alexfalkowski/go-service/v3/ptr"
-	"github.com/alexfalkowski/go-service/v3/runtime"
+	"github.com/alexfalkowski/go-service/v4/encoding"
+	"github.com/alexfalkowski/go-service/v4/io"
+	"github.com/alexfalkowski/go-service/v4/ptr"
+	"github.com/alexfalkowski/go-service/v4/runtime"
 	"github.com/alexfalkowski/web/v2/internal/site/books/model"
 	"github.com/alexfalkowski/web/v2/internal/site/meta"
 )

@@ -3,10 +3,10 @@ package site
 import (
 	"embed"
 
-	"github.com/alexfalkowski/go-service/v3/i18n"
-	"github.com/alexfalkowski/go-service/v3/io"
-	"github.com/alexfalkowski/go-service/v3/net/http/mvc"
-	"github.com/alexfalkowski/go-service/v3/token"
+	"github.com/alexfalkowski/go-service/v4/i18n"
+	"github.com/alexfalkowski/go-service/v4/io"
+	"github.com/alexfalkowski/go-service/v4/net/http/mvc"
+	"github.com/alexfalkowski/go-service/v4/transport/auth"
 	"golang.org/x/text/language"
 )
 
@@ -39,7 +39,7 @@ func NewAssets(fs io.FS) (*mvc.Assets, error) {
 		{Name: "site.css", File: "root/layout/site.css"},
 	}
 
-	return mvc.NewAssets(fs, "/assets", assets, mvc.WithStaticCacheControl("public, max-age=3600"), mvc.WithStaticAuth(token.None))
+	return mvc.NewAssets(fs, "/assets", assets, mvc.WithStaticCacheControl("public, max-age=3600"), mvc.WithStaticAuth(auth.None))
 }
 
 // NewCatalog loads the embedded site messages with English as the fallback.
