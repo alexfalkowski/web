@@ -1,7 +1,7 @@
 package robots
 
 import (
-	"github.com/alexfalkowski/go-service/v3/net/http/mvc"
+	"github.com/alexfalkowski/go-service/v4/net/http/mvc"
 	"github.com/alexfalkowski/web/v2/internal/site/static"
 )
 

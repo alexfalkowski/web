@@ -1,8 +1,8 @@
 package controller
 
 import (
-	"github.com/alexfalkowski/go-service/v3/context"
-	"github.com/alexfalkowski/go-service/v3/net/http/mvc"
+	"github.com/alexfalkowski/go-service/v4/context"
+	"github.com/alexfalkowski/go-service/v4/net/http/mvc"
 	"github.com/alexfalkowski/web/v2/internal/site/books/model"
 	"github.com/alexfalkowski/web/v2/internal/site/books/repository"
 )

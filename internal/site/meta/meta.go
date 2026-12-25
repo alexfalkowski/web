@@ -3,7 +3,7 @@ package meta
 import (
 	"time"
 
-	"github.com/alexfalkowski/go-service/v3/env"
+	"github.com/alexfalkowski/go-service/v4/env"
 )
 
 // NewYear returns the current calendar year.

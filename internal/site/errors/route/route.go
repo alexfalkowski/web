@@ -1,8 +1,8 @@
 package route
 
 import (
-	"github.com/alexfalkowski/go-service/v3/net/http"
-	"github.com/alexfalkowski/go-service/v3/net/http/mvc"
+	"github.com/alexfalkowski/go-service/v4/net/http"
+	"github.com/alexfalkowski/go-service/v4/net/http/mvc"
 	"github.com/alexfalkowski/web/v2/internal/site/errors/controller"
 	"github.com/alexfalkowski/web/v2/internal/site/errors/view"
 	"github.com/alexfalkowski/web/v2/internal/site/meta"
